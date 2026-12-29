@@ -1,0 +1,39 @@
+# Secrets & credentials — NEVER commit
+.env
+.env.*
+!.env.example
+!config/env.example
+*.pem
+*.key
+*.pass
+wallet.json
+*wallet*.json
+wallets/
+*.secret
+*venice_vault*
+confirm_tokens.json
+confirm_secret
+tracker_auth.json
+tracker_snapshot.json
+tracker_sync_state.json
+keys-split-*.txt
+*.bak
+*.log
+
+# Runtime state & journals
+journal/
+plans/
+cache/
+state/
+tmp/
+.tmp/
+
+# Python / OS / Editor
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+.DS_Store
+Thumbs.db

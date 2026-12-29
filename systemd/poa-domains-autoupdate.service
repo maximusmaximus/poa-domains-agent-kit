@@ -1,0 +1,11 @@
+[Unit]
+Description=PoA Domains Agent Rollback-Safe Repo Auto-Updater
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+Environment=HOME=%h
+ExecStart=/bin/bash %h/poa-domains-agent/bin/poa_autoupdate.sh
+StandardOutput=journal
+StandardError=journal

@@ -1,0 +1,16 @@
+[Unit]
+Description=PoA Domains Agent Boot Startup Notification & Kitchen Sink Keyboard Pin
+After=network-online.target hermes-gateway.service
+Wants=network-online.target hermes-gateway.service
+
+[Service]
+Type=oneshot
+Environment=HOME=%h
+ExecStartPre=/bin/sleep 8
+ExecStart=%h/.hermes/hermes-agent/venv/bin/python %h/poa-domains-agent/bin/poa_notify.py banner --section system --detail "Online after reboot"
+ExecStartPost=-%h/.hermes/hermes-agent/venv/bin/python %h/poa-domains-agent/bin/poa_resume.py resume
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=default.target

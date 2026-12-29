@@ -1,0 +1,4 @@
+name: poa-domains-inline
+version: 1.0.0
+description: "Native inline Telegram callback buttons (pda:*) for poa-domains: double-tap-proof 1-tap approvals, live ETA progress cards, pause/resume/stop job controls, direction choices, and zero-LLM-token status cards."
+author: "poa-domains-agent"

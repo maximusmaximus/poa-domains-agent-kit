@@ -1,0 +1,12 @@
+[Unit]
+Description=Sync PoA Domains Agent Tooling & Skills with Upstream poadomains.link every hour
+
+[Timer]
+OnBootSec=8min
+OnUnitActiveSec=60min
+RandomizedDelaySec=3min
+Persistent=true
+Unit=poa-domains-upstream-sync.service
+
+[Install]
+WantedBy=timers.target

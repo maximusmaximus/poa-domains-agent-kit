@@ -1,0 +1,11 @@
+[Unit]
+Description=Run PoA Domains Background Tx Receipt & Checkpoint Watcher every 1 minute
+
+[Timer]
+OnBootSec=45s
+OnUnitActiveSec=60s
+Persistent=true
+Unit=poa-tx-watch.service
+
+[Install]
+WantedBy=timers.target

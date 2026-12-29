@@ -1,0 +1,11 @@
+[Unit]
+Description=PoA Domains Agent Periodic PoA Accounts Tracker Sync, Refresh & Change Notifier
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+Environment=HOME=%h
+ExecStart=%h/.hermes/hermes-agent/venv/bin/python %h/poa-domains-agent/bin/poa_tracker.py poll-update --refresh-if-stale-min 120 --min-delta-poa 100
+StandardOutput=journal
+StandardError=journal

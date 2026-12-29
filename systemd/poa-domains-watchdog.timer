@@ -1,0 +1,11 @@
+[Unit]
+Description=Run PoA Domains Hermes Agent Watchdog every 5 minutes
+
+[Timer]
+OnBootSec=90s
+OnUnitActiveSec=5min
+Persistent=true
+Unit=poa-domains-watchdog.service
+
+[Install]
+WantedBy=timers.target

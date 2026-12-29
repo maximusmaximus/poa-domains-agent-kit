@@ -1,0 +1,96 @@
+"""hermes-tg-kit — Reusable zero-dependency Telegram UX, job/ETA, approval & safe-restart kit for Hermes agents."""
+
+from .config import KitConfig
+from .confirm import (
+    cancel_all,
+    canonical_binding,
+    list_pending,
+    list_pending_actions,
+    load_latest_pending_action,
+    mint_token,
+    pop_pending_action,
+    public_confirm_fields,
+    require_button_confirm_enabled,
+    sign_resume_record,
+    stage_pending_action,
+    verify_and_consume,
+    verify_resume_record,
+)
+from .formatters import estimate_eta_seconds, format_duration_short, format_eta, render_progress_bar, short_id
+from .inline_plugin import make_inline_plugin
+from .jobs import busy_count, collect_live_snapshot, format_jobs_card, read_job_control, record_job, set_job_control
+from .playbook import PlaybookResult, run_playbook
+from .notify import (
+    ask_inline_buttons,
+    build_inline_presets,
+    edit_inline,
+    recommend_inline_rows,
+    register_direction_choice,
+    resolve_direction_choice,
+    send_draft_pill,
+    send_inline,
+    send_or_edit_progress_card,
+    update_status_banner,
+)
+from .resume import (
+    cancel_resumable_job,
+    complete_resumable_job,
+    launch_detached,
+    list_resumable_jobs,
+    persist_durable_input_file,
+    register_resumable_job,
+    resume_interrupted_jobs,
+    update_resumable_progress,
+)
+
+__version__ = "0.2.0"
+
+__all__ = [
+    "KitConfig",
+    "PlaybookResult",
+    "__version__",
+    "ask_inline_buttons",
+    "build_inline_presets",
+    "busy_count",
+    "cancel_all",
+    "cancel_resumable_job",
+    "canonical_binding",
+    "collect_live_snapshot",
+    "complete_resumable_job",
+    "edit_inline",
+    "estimate_eta_seconds",
+    "format_duration_short",
+    "format_eta",
+    "format_jobs_card",
+    "launch_detached",
+    "list_pending",
+    "list_pending_actions",
+    "list_resumable_jobs",
+    "load_latest_pending_action",
+    "make_inline_plugin",
+    "mint_token",
+    "persist_durable_input_file",
+    "pop_pending_action",
+    "public_confirm_fields",
+    "read_job_control",
+    "recommend_inline_rows",
+    "record_job",
+    "register_direction_choice",
+    "register_resumable_job",
+    "render_progress_bar",
+    "require_button_confirm_enabled",
+    "resolve_direction_choice",
+    "resume_interrupted_jobs",
+    "run_playbook",
+    "send_draft_pill",
+    "send_inline",
+    "send_or_edit_progress_card",
+    "set_job_control",
+    "short_id",
+    "sign_resume_record",
+    "stage_pending_action",
+    "update_resumable_progress",
+    "update_status_banner",
+    "verify_and_consume",
+    "verify_resume_record",
+]

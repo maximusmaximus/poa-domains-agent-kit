@@ -1,0 +1,40 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install runtime dependency (cryptography)
+        run: python -m pip install --upgrade pip cryptography
+
+      - name: Check shell script syntax
+        run: |
+          for f in bin/*.sh; do
+            bash -n "$f"
+          done
+
+      - name: Compile-check Python scripts and tests
+        run: python -m py_compile bin/*.py tests/*.py
+
+      - name: Run unit test suite
+        run: python -m unittest discover -s tests -v
+
+      - name: Run zero-leak secret scanner
+        run: python tests/secret_scan.py .

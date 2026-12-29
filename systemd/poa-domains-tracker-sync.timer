@@ -1,0 +1,12 @@
+[Unit]
+Description=Run PoA Domains Agent PoA Accounts Tracker Sync every 30 minutes
+
+[Timer]
+OnBootSec=4min
+OnUnitActiveSec=30min
+RandomizedDelaySec=2min
+Persistent=true
+Unit=poa-domains-tracker-sync.service
+
+[Install]
+WantedBy=timers.target

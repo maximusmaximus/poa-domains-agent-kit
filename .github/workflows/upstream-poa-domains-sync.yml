@@ -1,0 +1,45 @@
+name: Upstream poadomains Sync
+
+on:
+  schedule:
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install runtime dependency (cryptography)
+        run: python -m pip install --upgrade pip cryptography
+
+      - name: Check & sync upstream protocol docs (read-only/docs-only)
+        run: |
+          python bin/poa_self_update.py apply --docs-only || true
+
+      - name: Run zero-leak secret scanner & tests
+        run: |
+          python tests/secret_scan.py .
+          python -m unittest discover -s tests
+
+      - name: Commit updated upstream protocol reference if changed
+        run: |
+          if [ -n "$(git status --porcelain skills/poa-domains/references/)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add skills/poa-domains/references/
+            git commit -m "chore(upstream): sync poadomains.link protocol reference"
+            git push origin main
+          else
+            echo "Already aligned with upstream."
+          fi
