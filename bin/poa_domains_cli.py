@@ -2756,7 +2756,7 @@ def cmd_upload_avatar(args: argparse.Namespace) -> int:
 
 
 def _default_pending_orders_file() -> Optional[Path]:
-    cand = Path.home() / ".hermes" / "profiles" / "poaswap" / "cache" / "scratch" / "sell_pending.json"
+    cand = get_state_dir() / "pending_orders.json"
     return cand if cand.is_file() else None
 
 
@@ -2945,24 +2945,6 @@ def cmd_reconcile_orders(args: argparse.Namespace) -> int:
                     parse_poa_to_micros(str(u.get("price") or "0"), allow_zero=True) for u in unbought_items
                 )
             break
-    def _load_wallet_any(alias: str) -> Optional[Dict[str, Any]]:
-        try:
-            _, wdoc = load_wallet(alias)
-            return wdoc
-        except Exception:
-            pass
-        fallback = Path.home() / ".poaswap" / "wallets" / f"{alias}.json"
-        if fallback.is_file():
-            try:
-                raw = json.loads(fallback.read_text(encoding="utf-8"))
-                if isinstance(raw, dict) and raw.get("address") and (raw.get("privkey") or raw.get("privkey_b58")):
-                    if "privkey" not in raw:
-                        raw["privkey"] = raw["privkey_b58"]
-                    return raw
-            except Exception:
-                pass
-        return None
-
     buyer_balances: Dict[str, str] = {}
     buyer_native_balances: Dict[str, str] = {}
     needs_escrow_deposit: List[str] = []
@@ -2970,7 +2952,7 @@ def cmd_reconcile_orders(args: argparse.Namespace) -> int:
         if b_alias.startswith("_"):
             continue
         try:
-            wdoc = _load_wallet_any(b_alias)
+            _, wdoc = load_wallet(b_alias)
             if not wdoc:
                 continue
             summ = fetch_escrow_summary(wdoc, ec)

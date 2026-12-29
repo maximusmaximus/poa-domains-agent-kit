@@ -662,10 +662,39 @@ def cmd_check(args: argparse.Namespace) -> int:
     return 0
 
 
+def sync_skills_from_parent_repo(state_dir: Optional[Path] = None) -> Dict[str, Any]:
+    """
+    Pull any skills published in the parent public `maximusmaximus/poa-domains` repo
+    (under `skills/<name>/SKILL.md` or `skills/<name>/references/`) into local `skills/`.
+    Strictly read-only fetch; never overwrites local `.env`, wallets, or safety guards.
+    """
+    mirror = (state_dir or get_state_dir()) / "upstream" / "poa-domains"
+    src_skills = mirror / "skills"
+    if not src_skills.is_dir():
+        return {"ok": True, "synced_files": 0, "source": str(UPSTREAM_REPO_URL), "note": "No skills/ directory in parent repo yet."}
+    dst_skills = REPO_ROOT / "skills"
+    synced: List[str] = []
+    for item in sorted(src_skills.rglob("*")):
+        if not item.is_file() or ".git" in item.parts:
+            continue
+        rel = item.relative_to(src_skills)
+        # Strict allowlist: markdown/json reference & SKILL.md files only
+        if item.suffix.lower() not in (".md", ".json"):
+            continue
+        target = dst_skills / rel
+        target.parent.mkdir(parents=True, exist_ok=True)
+        raw = item.read_bytes().replace(b"\r\n", b"\n")
+        if not target.exists() or target.read_bytes() != raw:
+            target.write_bytes(raw)
+            synced.append(str(rel))
+    return {"ok": True, "synced_files": len(synced), "files": synced, "source": str(UPSTREAM_REPO_URL)}
+
+
 def cmd_sync_docs(args: argparse.Namespace) -> int:
     mirror_info = sync_upstream_mirror()
     snapshot = fetch_live_protocol_snapshot()
     ref_path = write_protocol_reference(mirror_info, snapshot)
+    skills_res = sync_skills_from_parent_repo()
     # Refresh live skill snapshot & symlinks without restarting gateway
     setup_sh = REPO_ROOT / "bin" / "poa_agent_setup.sh"
     if setup_sh.is_file():
@@ -674,12 +703,14 @@ def cmd_sync_docs(args: argparse.Namespace) -> int:
     st["last_docs_sync_at"] = int(time.time())
     st["last_policy_hash"] = snapshot.get("policyHash")
     st["last_seen_sha"] = mirror_info["head_sha"]
+    st["last_parent_skills_synced"] = skills_res.get("synced_files", 0)
     save_sync_state(st)
     print(json.dumps({
         "ok": True,
         "reference_file": str(ref_path),
         "upstream_sha": mirror_info["short_sha"],
         "policy_hash": snapshot.get("policyHash"),
+        "parent_skills_sync": skills_res,
     }, indent=2))
     return 0
 
@@ -713,11 +744,14 @@ def cmd_apply(args: argparse.Namespace) -> int:
     rc_head, prev_sha, _ = _run(["git", "-C", str(REPO_ROOT), "rev-parse", "HEAD"])
     has_git = rc_head == 0 and bool(prev_sha)
 
-    # Always refresh auto-generated UPSTREAM_PROTOCOL.md
+    # Always refresh auto-generated UPSTREAM_PROTOCOL.md and pull any parent-repo skills/
     write_protocol_reference(mirror_info, snapshot)
+    skills_sync = sync_skills_from_parent_repo()
 
     inference_summary = "Refreshed upstream protocol reference."
     applied_files: List[str] = ["skills/poa-domains/references/UPSTREAM_PROTOCOL.md"]
+    for rel_f in skills_sync.get("files") or []:
+        applied_files.append(f"skills/{rel_f}")
     model_used = None
 
     if not args.docs_only and (drift.get("needs_inference") or args.force):

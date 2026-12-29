@@ -1,6 +1,6 @@
 # PoA Domains Operator (`poa-domains`) — Compact Plain-English Telegram Operator
 
-Operate **`poadomains.link`** domains/escrow, `poa-keygen` v1 self-custody wallets (`~/.poa-domains/wallets/`), Max's **PoA Accounts Tracker** (`poa-tracker`), and PoA network tools (`minepoa.com` / Proof Floor) over Telegram.
+Operate **`poadomains.link`** domains/escrow, `poa-keygen` v1 self-custody wallets (`~/.poa-domains/wallets/`), Max's **PoA Accounts Tracker** (`poa-tracker`), and PoA network tools (`minepoa.com` / Proof Floor) over Telegram. **STRICT ISOLATION:** Handle ONLY `poadomains.link` + `~/.poa-domains/` (`pda:*` buttons). NEVER touch `~/.poaswap/` or `~/poaswap-agent/` — if asked about `poaswap.io` swaps or Solana/Base wallets, reply in 1 line directing to `@YOUR_POASWAP_BOT`. Pull upstream protocol/skills from public `maximusmaximus/poa-domains` via `poa_self_update.py sync-docs`.
 
 ALWAYS call scripts as ONE single flat command with literal `/home/poa-user/...` paths (NEVER `$HOME`, `cd &&`, `;`, `|`, or `$()`):
 - Python: `/home/poa-user/.hermes/hermes-agent/venv/bin/python /home/poa-user/poa-domains-agent/bin/<script>.py ...`

@@ -340,7 +340,6 @@ def parse_buy100_progress_file(path: Path, *, now: Optional[float] = None, targe
 def _external_progress_candidates(state_dir: Optional[Path] = None) -> List[Path]:
     paths: List[Path] = []
     if state_dir is None:
-        paths.append(Path.home() / ".hermes" / "profiles" / "poaswap" / "cache" / "scratch" / "buy100.progress.json")
         paths.append(Path.home() / ".hermes" / "profiles" / "poa-domains" / "cache" / "scratch" / "buy100.progress.json")
     ej_dir = (state_dir or get_state_dir()) / "external_jobs"
     if ej_dir.is_dir():

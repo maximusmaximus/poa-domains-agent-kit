@@ -11,8 +11,8 @@ Pick **ONE** flat command (all under `/home/poa-user/poa-domains-agent/bin/` wit
 |---|---|
 | Live health of all 12 site endpoints | `poa_domains_cli.py site-check --card` |
 | Unified native + escrow balances | `poa_domains_cli.py portfolio --card` |
-| Parallel escrow balance report | `poa_market_ops.py escrow-report --all --include-poaswap --card` |
-| Holdings grouped by roots & subs | `poa_market_ops.py holdings-summary --all --include-poaswap --card` |
+| Parallel escrow balance report | `poa_market_ops.py escrow-report --all --card` |
+| Holdings grouped by roots & subs | `poa_market_ops.py holdings-summary --all --card` |
 | Owned domains + market status | `poa_market_ops.py inventory --all --card` |
 | Check/quote domain or emoji | `poa_domains_cli.py check --name <name>` |
 | Paginated live auctions/listings | `poa_market_ops.py market-dump --phase live --card` |

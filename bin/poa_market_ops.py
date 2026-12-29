@@ -855,19 +855,12 @@ def _htk_cfg():
 
 
 def cmd_escrow_report(args: argparse.Namespace) -> int:
-    """Parallel escrow balance report across vaulted wallets (replaces escrow_report.py)."""
-    a2al, al2w = _wallet_alias_map()
+    """Parallel escrow balance report across `~/.poa-domains/wallets/` (strictly isolated)."""
+    _, al2w = _wallet_alias_map()
     if getattr(args, "wallets", None):
         aliases = [w.strip() for w in str(args.wallets).split(",") if w.strip()]
     else:
         aliases = sorted(al2w.keys())
-    if getattr(args, "include_poaswap", False):
-        ps_dir = Path.home() / ".poaswap" / "wallets"
-        if ps_dir.is_dir():
-            for fp in sorted(ps_dir.glob("k*.json")):
-                al = fp.stem
-                if al not in aliases:
-                    aliases.append(al)
 
     ec = fetch_escrow_capabilities()
     from poa_domains_cli import fetch_escrow_summary
@@ -876,10 +869,7 @@ def cmd_escrow_report(args: argparse.Namespace) -> int:
         try:
             _, wdoc = load_wallet(al)
         except Exception:
-            fb = Path.home() / ".poaswap" / "wallets" / f"{al}.json"
-            if not fb.is_file():
-                return {"wallet": al, "ok": False, "available_poa": "0.000000", "locked_poa": "0.000000", "error": "missing"}
-            wdoc = json.loads(fb.read_text(encoding="utf-8"))
+            return {"wallet": al, "ok": False, "available_poa": "0.000000", "locked_poa": "0.000000", "error": "missing"}
         summ = fetch_escrow_summary(wdoc, ec)
         return {
             "wallet": al,
@@ -935,18 +925,6 @@ def cmd_holdings_summary(args: argparse.Namespace) -> int:
         targets = [(w.strip(), al2w[w.strip()]["address"]) for w in str(args.wallets).split(",") if w.strip() in al2w]
     else:
         targets = sorted((al, meta["address"]) for al, meta in al2w.items())
-    if getattr(args, "include_poaswap", False):
-        seen_al = {al for al, _ in targets}
-        ps_dir = Path.home() / ".poaswap" / "wallets"
-        if ps_dir.is_dir():
-            for fp in sorted(ps_dir.glob("k*.json")):
-                if fp.stem not in seen_al:
-                    try:
-                        ad = json.loads(fp.read_text(encoding="utf-8")).get("address")
-                        if ad:
-                            targets.append((fp.stem, str(ad)))
-                    except Exception:
-                        pass
 
     def _query_owner(item: Tuple[str, str]) -> Tuple[str, List[str], Optional[str]]:
         al, ad = item
@@ -1341,13 +1319,11 @@ def main() -> int:
     p_er = sub.add_parser("escrow-report", help="Parallel escrow balance report across wallets")
     p_er.add_argument("--wallets", default=None, help="Comma-separated aliases (default: all)")
     p_er.add_argument("--all", action="store_true", help="Include all local vaulted wallets")
-    p_er.add_argument("--include-poaswap", action="store_true")
     p_er.add_argument("--card", action="store_true")
 
     p_hs = sub.add_parser("holdings-summary", help="Group owned root domains & subdomains by parent wallet")
     p_hs.add_argument("--wallets", default=None)
     p_hs.add_argument("--all", action="store_true", help="Include all local vaulted wallets")
-    p_hs.add_argument("--include-poaswap", action="store_true")
     p_hs.add_argument("--group", default="all", choices=["all", "roots", "subs"])
     p_hs.add_argument("--card", action="store_true")
 

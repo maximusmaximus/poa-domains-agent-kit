@@ -482,16 +482,10 @@ class TestBatchControlAndStaleWatchFixes(unittest.TestCase):
             buf = io.StringIO()
             with mock.patch.object(poa_domains_cli, "fetch_escrow_capabilities", return_value=fake_ec), \
                  mock.patch.object(poa_domains_cli, "rest_request", side_effect=_fake_rest), \
-                 mock.patch.object(poa_domains_cli, "load_wallet", side_effect=FileNotFoundError("not in poa-domains")), \
+                 mock.patch.object(poa_domains_cli, "load_wallet", return_value=("k21", {"address": "poa1k21", "privkey": "0" * 64})), \
                  mock.patch.object(poa_domains_cli, "fetch_escrow_summary", return_value={"ok": True, "available_poa": "17.952500", "available_micros": 17_952_500}), \
                  mock.patch.object(poa_domains_cli, "fetch_address_state", return_value={"ok": True, "effective_spendable_poa": "54998.375717", "effective_spendable_micros": 54_998_375_717}), \
-                 mock.patch.object(Path, "home", return_value=Path(td)), \
                  contextlib.redirect_stdout(buf):
-                (Path(td) / ".poaswap" / "wallets").mkdir(parents=True, exist_ok=True)
-                (Path(td) / ".poaswap" / "wallets" / "k21.json").write_text(
-                    json.dumps({"address": "poa1k21", "privkey": "0" * 64}),
-                    encoding="utf-8",
-                )
                 rc = poa_domains_cli.cmd_reconcile_orders(
                     argparse.Namespace(names=None, pending_file=str(pend_p), limit_pages=5, save_ids=True, card=False, notify=False)
                 )
@@ -612,6 +606,29 @@ class TestBatchControlAndStaleWatchFixes(unittest.TestCase):
             with mock.patch.dict(os.environ, {"POA_REQUIRE_BUTTON_CONFIRM": "1"}):
                 red2 = poa_confirm.public_confirm_fields(tok, staged=True, state_dir=sd)
                 self.assertNotIn("confirm_token", red2)
+
+    def test_strict_isolation_and_parent_skills_sync(self):
+        import poa_self_update
+
+        # Ensure poa-domains runtime files do NOT read ~/.poaswap/ wallets or scratch files
+        for rel in ("bin/poa_domains_cli.py", "bin/poa_market_ops.py", "bin/poa_jobs.py"):
+            txt = (REPO_ROOT / rel).read_text(encoding="utf-8")
+            self.assertNotIn(".poaswap", txt, f"Cross-agent .poaswap leak in {rel}")
+            self.assertNotIn("profiles\" / \"poaswap", txt, f"Cross-agent poaswap profile leak in {rel}")
+            self.assertNotIn("include_poaswap", txt, f"Cross-agent include_poaswap flag left in {rel}")
+
+        # Verify sync_skills_from_parent_repo copies .md skills cleanly with LF endings
+        with tempfile.TemporaryDirectory() as td:
+            sd = Path(td) / "state"
+            fake_root = Path(td) / "repo"
+            (sd / "upstream" / "poa-domains" / "skills" / "demo-skill").mkdir(parents=True)
+            (sd / "upstream" / "poa-domains" / "skills" / "demo-skill" / "SKILL.md").write_bytes(b"# Demo\r\nOK\r\n")
+            (fake_root / "skills").mkdir(parents=True)
+            with mock.patch.object(poa_self_update, "REPO_ROOT", fake_root):
+                res = poa_self_update.sync_skills_from_parent_repo(state_dir=sd)
+            self.assertTrue(res["ok"])
+            self.assertEqual(res["synced_files"], 1)
+            self.assertEqual((fake_root / "skills" / "demo-skill" / "SKILL.md").read_bytes(), b"# Demo\nOK\n")
 
 
 if __name__ == "__main__":
