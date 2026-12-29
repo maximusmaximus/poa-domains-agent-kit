@@ -1342,11 +1342,13 @@ def main() -> int:
 
     p_er = sub.add_parser("escrow-report", help="Parallel escrow balance report across wallets")
     p_er.add_argument("--wallets", default=None, help="Comma-separated aliases (default: all)")
+    p_er.add_argument("--all", action="store_true", help="Include all local vaulted wallets")
     p_er.add_argument("--include-poaswap", action="store_true")
     p_er.add_argument("--card", action="store_true")
 
     p_hs = sub.add_parser("holdings-summary", help="Group owned root domains & subdomains by parent wallet")
     p_hs.add_argument("--wallets", default=None)
+    p_hs.add_argument("--all", action="store_true", help="Include all local vaulted wallets")
     p_hs.add_argument("--include-poaswap", action="store_true")
     p_hs.add_argument("--group", default="all", choices=["all", "roots", "subs"])
     p_hs.add_argument("--card", action="store_true")
