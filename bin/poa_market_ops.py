@@ -950,14 +950,12 @@ def cmd_holdings_summary(args: argparse.Namespace) -> int:
 
     def _query_owner(item: Tuple[str, str]) -> Tuple[str, List[str], Optional[str]]:
         al, ad = item
-        res = mcp_call("owner_domains", {"owner": ad})
+        res = mcp_call("get_owner_profile", {"owner": ad}, timeout=15)
         if not res.get("ok"):
-            code, data = rest_request("GET", "/v1/owner", query={"address": ad}, timeout=15)
-            if code != 200 or not isinstance(data, dict):
-                return al, [], f"http_{code}"
-            raw_names = data.get("names") or []
-        else:
-            raw_names = (res.get("data") or {}).get("names") or []
+            res = mcp_call("lookup_account", {"query": ad}, timeout=15)
+        if not res.get("ok"):
+            return al, [], str(res.get("error") or "unavailable")[:40]
+        raw_names = (res.get("data") or {}).get("names") or []
         names = [n if isinstance(n, str) else str((n or {}).get("name") or "") for n in raw_names]
         return al, [n for n in names if n], None
 
