@@ -1,6 +1,6 @@
 # Upstream `poadomains.link` Live Protocol Reference (Auto-Synced)
 
-- **Upstream Commit:** `33f1f4b` (`PoA core update: repin escrow params to f43475be (engine 382cf485 unchanged) (#346)`)
+- **Upstream Commit:** `e77a856` (`PoA core update: repin escrow params to 991dd9f9 (engine 382cf485 unchanged) (#348)`)
 - **Policy Hash:** `de6ea14d9cefdb4aad501b30055dddc0b40732a6d4dda16d0cec681ee31c8caf`
 - **Registry ID:** `4c27c2d05c20f03e3ca1dfe90bb2cea4eb24c57b72a6a5d4074dbf15b6bbbed3`
 - **Pricing:** Standard `100.000000` POA · Premium `1000.000000` POA · Min Listing `100.000000` POA · Coupon Min Listing `50.000000` POA · Subname Min `100.000000` POA
@@ -44,6 +44,7 @@
 `ACTION_AND_PARAMS_REQUIRED`, `AMOUNT`, `AMOUNT_CAP`, `AMOUNT_OVERFLOW`, `ARTIFACT_DIRECTORY`, `ARTIFACT_LINK`, `ASSET`, `AUCTION_ASSET`, `AUCTION_CLOSED`, `AUCTION_NOT_FOUND`, `AUCTION_TERMINAL`, `BACKUP_FORMAT`, `BACKUP_SEQUENCE_MISMATCH`, `BODY_TOO_LARGE`, `BOOTSTRAP_FORMAT`, `BOOTSTRAP_MISSING`, `BOOTSTRAP_SIZE`, `BROWSER_WRITES_DISABLED`, `BUILD_DIRECTORY`, `CANCEL_WINDOW`, `CHECKOUT_PAUSED`, `CID`, `CID_CONTENT_MISMATCH`, `CLI_ERROR`, `CLOCK_BACKWARD`, `COMMAND`, `CONFIG`, `CONFIG_AND_DATA_REQUIRED`, `CONSENT_REQUIRED`, `CONTENT_TYPE`, `COUPON_BATCH_LIMIT`, `COUPON_STANDARD_ONLY`, `DEED_GENERATION`, `DEED_NOT_FOUND`, `DEPTH`, `DOMAIN`, `DUPLICATE_KEY`, `DUPLICATE_QUERY`, `DURABILITY_UNKNOWN_RESTART_AND_QUERY`, `EMOJI17_DATA_CORRUPT`, `EMOJI_ONLY_LABEL`, `EMPTY_BODY`, `ENCODING`, `ENDPOINT`, `ENGINE_STOPPED`, `ESCROW_ACCOUNTING`, `ESCROW_ACTION`, `ESCROW_ADDRESS`, `ESCROW_AMOUNT`, `ESCROW_AUCTION_CLOSED`, `ESCROW_BID_INCREMENT`, `ESCROW_CANCEL_NOT_ALLOWED`, `ESCROW_CHAIN`, `ESCROW_CHECKPOINT`, `ESCROW_CHECKPOINT_DETAILS_REQUIRED`, `ESCROW_CHECKPOINT_ROLLBACK`, `ESCROW_COMMAND_EXPIRED`, `ESCROW_COMMAND_EXPIRY`, `ESCROW_COMMAND_SCHEMA`, `ESCROW_CONSENT_EXPIRING`, `ESCROW_CONTEXT_UNAVAILABLE`, `ESCROW_CUT`, `ESCROW_DEPOSIT_BINDING`, `ESCROW_DEPOSIT_DUPLICATE`, `ESCROW_DEPOSIT_INTENT`, `ESCROW_DEPOSIT_MATCHES_INTENT`, `ESCROW_DISABLED`, `ESCROW_DISTINCT_WALLET`, `ESCROW_DOMAIN`, `ESCROW_DUPLICATE`, `ESCROW_DUPLICATE_PAYMENT`, `ESCROW_ENCUMBERED_TITLE`, `ESCROW_ENDPOINT_ACTION`, `ESCROW_ENROLLED_SENDER_REQUIRED`, `ESCROW_FEE_POLICY`, `ESCROW_FUTURE_CHECKPOINT`, `ESCROW_HALTED`, `ESCROW_HELD`, `ESCROW_IDEMPOTENCY_CONFLICT`, `ESCROW_IDEMPOTENCY_KEY`
 
 ## Recent Upstream Commits (`maximusmaximus/poa-domains`)
+- `e77a856 PoA core update: repin escrow params to 991dd9f9 (engine 382cf485 unchanged) (#348)`
 - `33f1f4b PoA core update: repin escrow params to f43475be (engine 382cf485 unchanged) (#346)`
 - `785774a PoA core update: breaking, engine 382cf485 / params f43475be (v0.168.1-2473-s261-activation) (#347)`
 - `23a6e81 PoA core update: repin escrow engine to 382cf485 (params d7c2e4fa unchanged) (#345)`
@@ -55,4 +56,3 @@
 - `1bf641e fix(prize-pools,escrow-network): match Escrow K=5 finality, bind txid, and harden fallback receipt checkpoints (#338)`
 - `d5180e1 fix(do,prize-pools): stream snapshot loads, cache leaderboards, retry DO resets, and log errors (#337)`
 - `03a3982 feat(escrow): add payer-scoped order lookup to signed /account and clarify unknown message (#336)`
-- `47e92ea fix(ci,discovery): stabilize ui-freshness poll and document prize-pools routes (#335)`
